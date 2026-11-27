@@ -1,0 +1,305 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Callit. Back what you believe.</title>
+<meta name="description" content="Callit turns any take into a live prediction market. Fund from NEAR, Base or Ethereum in one click and read a page that rewrites itself as the odds move.">
+<meta property="og:title" content="Callit. Back what you believe.">
+<meta property="og:description" content="Prediction markets with one-click cross-chain funding through NEAR Intents and an AI-written page that follows the odds.">
+<meta name="theme-color" content="#FBF8F1">
+<meta property="og:image" content="https://callit.my/assets/og.png">
+<meta property="og:url" content="https://callit.my">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://callit.my/assets/og.png">
+<link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
+<link rel="apple-touch-icon" href="assets/favicon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Onest:wght@400;500&display=swap" rel="stylesheet">
+<script>document.documentElement.classList.add("js")</script>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Header: floating pill, bare until you scroll -->
+<header class="hdr" id="hdr">
+  <div class="hdr-in">
+    <a class="logo" href="#top" aria-label="Callit home"><span class="logo-mark"></span>Callit</a>
+    <nav class="nav" aria-label="Main">
+      <a href="#markets">Markets</a><a href="#how">How it works</a><a href="#truth">Truth page</a><a href="#fund">Funding</a><a href="#faq">FAQ</a>
+    </nav>
+    <a class="btn btn-dark" href="/app/">Open the app <span class="ic">{{i:ArrowRight02Icon:18}}</span></a>
+    <button class="menu-btn" id="menuBtn" aria-label="Open menu" aria-expanded="false">{{i:Menu01Icon:22}}</button>
+  </div>
+</header>
+<nav class="sheet" id="sheet" aria-label="Mobile">
+  <a href="#markets">Markets</a><a href="#how">How it works</a><a href="#truth">Truth page</a><a href="#fund">Funding</a><a href="#faq">FAQ</a>
+</nav>
+
+<main id="top">
+<!-- Hero: centred, two lines, product peeks in from the bottom -->
+<section class="hero" id="markets">
+  <div class="wrap">
+    <h1 data-split><span>Back what you believe.</span> <span><em>Watch the truth form.</em></span></h1>
+    <p class="sub" data-r style="--d:.5s">Callit turns any take into a live prediction market. Fund it from NEAR, Base or Ethereum in one click, then read a page that rewrites itself as the odds move.</p>
+    <div class="cta-row" data-r style="--d:.65s">
+      <a class="btn btn-dark" href="/app/">Open the app <span class="ic">{{i:ArrowRight02Icon:18}}</span></a>
+      <a class="btn btn-light" href="#how">See how it works <span class="ic">{{i:PlayIcon:16}}</span></a>
+    </div>
+  </div>
+  <div class="fcs" aria-hidden="true">
+    <img class="fc fc1" src="assets/btc.svg" alt=""><img class="fc fc2" src="assets/eth.svg" alt=""><img class="fc fc3" src="assets/sol.svg" alt="">
+    <img class="fc fc4" src="assets/near.svg" alt=""><img class="fc fc5" src="assets/usdc.svg" alt=""><img class="fc fc6" src="assets/usdt.svg" alt="">
+  </div>
+  <div class="stage" aria-hidden="true">
+    <div class="phone p-l"><div class="scr">
+      <div class="ph-top"><span>FUND</span>{{i:Wallet01Icon:18}}</div>
+      <div class="ph-h">Deposit in one click</div>
+      <div class="chipr"><span class="on">wNEAR</span><span>ETH</span><span>Base</span><span>ARB</span></div>
+      <div class="amount"><small>YOU PAY</small><b><img src="assets/near.svg" alt="">1.0 wNEAR</b><hr><small>YOU GET ON SOLANA</small><b><img src="assets/sol.svg" alt="">1.92 SOL</b></div>
+      <div class="mini-btn">Deposit</div>
+    </div></div>
+    <div class="phone p-c"><div class="scr">
+      <div class="ph-top"><span>CALLIT</span>{{i:Search01Icon:18}}</div>
+      <div class="ph-h">What do you believe?</div>
+      <div class="mk"><div class="tag"><span>CRYPTO</span><img src="assets/sol.svg" alt=""></div><div class="q">Will SOL flip ETH by Dec 31?</div><div class="bar"><i style="width:62%"></i></div><div class="odds"><span class="y">YES 62¢</span><span class="n">NO 38¢</span></div></div>
+      <div class="mk"><div class="tag"><span>MACRO</span><img src="assets/btc.svg" alt=""></div><div class="q">BTC above $150k in 2026?</div><div class="bar"><i style="width:41%"></i></div><div class="odds"><span class="y">YES 41¢</span><span class="n">NO 59¢</span></div></div>
+      <div class="mk"><div class="tag"><span>POLICY</span></div><div class="q">Fed cuts rates in December?</div><div class="bar"><i style="width:73%"></i></div><div class="odds"><span class="y">YES 73¢</span><span class="n">NO 27¢</span></div></div>
+    </div></div>
+    <div class="phone p-r"><div class="scr">
+      <div class="ph-top"><span>TRUTH PAGE</span>{{i:BookOpen01Icon:18}}</div>
+      <div class="ph-h">Will SOL flip ETH by Dec 31?</div>
+      <div class="dark-card"><small>MARKET BELIEVES</small><b>62%</b>
+        <svg class="spark" viewBox="0 0 280 60" preserveAspectRatio="none"><path class="draw" pathLength="1" d="M0 48 L40 40 L80 44 L120 26 L160 32 L200 14 L240 20 L280 8" fill="none" stroke="#FFD23F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle r="4.5" fill="#FFD23F"><animateMotion dur="3.2s" repeatCount="indefinite" path="M0 48 L40 40 L80 44 L120 26 L160 32 L200 14 L240 20 L280 8" keyPoints="0;1" keyTimes="0;1" calcMode="linear"/></circle></svg></div>
+      <div class="ev"><i>{{i:UserGroupIcon:13}}</i>$412k staked, whales lead</div>
+      <div class="ev"><i>{{i:ChartLineData01Icon:13}}</i>ETH staking inflows up 18%</div>
+      <div class="ev"><i>{{i:CheckmarkCircle02Icon:13}}</i>No ETF filing found for SOL</div>
+    </div></div>
+  </div>
+</section>
+
+<!-- Built on: marquee of what runs underneath (integrations, not customers) -->
+<section class="built" aria-label="Built on">
+  <p>Built on</p>
+  <div class="mq"><div class="mq-track">
+    {{marquee}}{{marquee}}
+  </div></div>
+</section>
+
+<!-- Stats that explain -->
+<section class="explain" id="how">
+  <div class="wrap">
+    <p class="sent" data-split>Paste a take. Callit compiles it into a market, <span>routes your deposit through NEAR Intents, and keeps a page current as the odds move.</span></p>
+    <div class="stats">
+      <div class="stat" data-r><b data-count="216">0</b><p>assets you can fund from, across NEAR, Ethereum, Base and more</p></div>
+      <div class="stat" data-r><b data-count="3">0</b><p>ways to fund: naira bank transfer, Solana, or NEAR Intents</p></div>
+      <div class="stat" data-r><b data-count="1">0</b><p>click to deposit. Solvers handle the swap and the bridge.</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- Problem -->
+<section class="problem">
+  <div class="wrap prob-grid">
+    <div>
+      <div class="eyebrow" data-r>{{i:News01Icon:18}} The problem</div>
+      <h2 class="h2" data-split>Everyone has a take. Nobody can check it.</h2>
+      <p class="lead" data-r style="--d:.15s">Feeds reward the loudest voice. A claim gets shared a thousand times before anyone asks if it is true. Money changes that. When being wrong costs something, people stop guessing and start weighing.</p>
+    </div>
+    <div class="noise" data-r="zoom" aria-label="Noisy rumors around one clear market">
+      <div class="nz d1 blur" style="left:-20px;top:24px;rotate:-5deg"><div class="who"><img src="assets/m71.jpg" alt="">@near_max</div>thread: why $NEAR is undervalued</div>
+      <div class="nz d2 blur" style="right:-30px;top:60px;rotate:4deg"><div class="who"><img src="assets/w12.jpg" alt="">@macro_mia</div>Fed minutes leaked?? RT</div>
+      <div class="nz d3" style="left:6%;top:190px;rotate:3deg"><div class="who"><img src="assets/m22.jpg" alt="">@alpha_leaks</div>Insider: SOL ETF days away</div>
+      <div class="nz d4" style="right:2%;top:240px;rotate:-3deg"><div class="who"><img src="assets/w33.jpg" alt="">@asks_why</div>Is this headline even real?</div>
+      <div class="nz d5 blur" style="left:-10px;bottom:30px;rotate:4deg"><div class="who"><img src="assets/m52.jpg" alt="">@moon_dave</div>trust me bro, BTC 200k</div>
+      <div class="nz d6 blur" style="right:-24px;bottom:50px;rotate:-5deg"><div class="who"><img src="assets/w68.jpg" alt="">@curious_cat</div>Anyone verified this rumor?</div>
+      <div class="mk"><div class="tag"><span>ONE CLEAR ANSWER</span><img src="assets/sol.svg" alt=""></div><div class="q">Will SOL flip ETH by Dec 31?</div><div class="bar"><i style="width:62%"></i></div><div class="odds"><span class="y">YES 62¢</span><span class="n">NO 38¢</span></div></div>
+      <div class="stamp">{{i:CheckmarkCircle02Icon:18}} Priced by people with money on it</div>
+    </div>
+  </div>
+</section>
+
+<!-- Solution: bento -->
+<section class="sol">
+  <div class="wrap">
+    <div class="sol-head" data-r>
+      <div><div class="eyebrow" data-r>{{i:SparklesIcon:18}} What you get</div><h2 class="h2" data-split>Everything a market needs. Nothing it doesn't.</h2></div>
+      <a class="btn btn-light" href="https://github.com/Ealfred1/callit-backend">Read the code <span class="ic">{{i:ArrowUpRight01Icon:16}}</span></a>
+    </div>
+    <div class="bento">
+      <article class="bc b1" data-r style="--d:0.08s">
+        <div><h3>Turn a take into a market</h3><p>Paste a tweet or a headline. An AI compiler writes the question, the end date and the resolution rule.</p></div>
+        <div class="ill">
+          <div class="prompt">{{i:SparklesIcon:22}}<span class="typed">SOL will flip ETH before the year ends</span><span class="caret"></span></div>
+          <div class="arrow-down">{{i:ArrowRight02Icon:18}}</div>
+          <div class="mk"><div class="tag"><span>NEW · COMPILED</span><img src="assets/sol.svg" alt=""></div><div class="q">Will SOL flip ETH by Dec 31?</div><div class="bar"><i style="width:62%"></i></div><div class="odds"><span class="y">YES 62¢</span><span class="n">NO 38¢</span></div></div>
+        </div>
+      </article>
+      <article class="bc b2" data-r style="--d:0.16s">
+        <div><h3>Fund from anywhere</h3><p>NEAR Intents moves your assets to Solana in one click.</p></div>
+        <div class="orbit" aria-hidden="true"><i class="ring r1"></i><i class="ring r2"></i><img class="core" src="assets/sol.svg" alt="">
+          <span class="o o1"><img src="assets/near.svg" alt=""></span><span class="o o2"><img src="assets/eth.svg" alt=""></span><span class="o o3"><img src="assets/btc.svg" alt=""></span><span class="o o4"><img src="assets/usdc.svg" alt=""></span></div>
+      </article>
+      <article class="bc b3" data-r style="--d:0.24s">
+        <div><h3>Pay in naira</h3><p>A virtual bank account tops up your balance.</p></div>
+        <div class="flow" aria-hidden="true">
+          <span class="node">{{i:BankIcon:22}}</span>
+          <svg viewBox="0 0 160 24" preserveAspectRatio="none"><path d="M0 12 H160" stroke="currentColor" stroke-width="2" stroke-dasharray="6 6" fill="none"/><circle r="5" fill="#FFD23F" stroke="#111426" stroke-width="2"><animateMotion dur="2.2s" repeatCount="indefinite" path="M0 12 H160"/></circle><circle r="5" fill="#FFD23F" stroke="#111426" stroke-width="2"><animateMotion dur="2.2s" begin="1.1s" repeatCount="indefinite" path="M0 12 H160"/></circle></svg>
+          <span class="node n2"><img src="assets/usdc.svg" alt=""></span>
+        </div>
+      </article>
+      <article class="bc b4" data-r style="--d:0.32s">
+        <div><h3>A page that stays current</h3><p>Every market gets a short article, written from live odds and money staked. It rewrites itself when the crowd changes its mind.</p></div>
+        <svg class="dark-spark" viewBox="0 0 400 70" preserveAspectRatio="none" height="70" width="100%"><path class="draw loop" pathLength="1" d="M0 56 L50 48 L100 52 L150 32 L200 38 L250 18 L300 26 L350 10 L400 16" fill="none" stroke="#FFD23F" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/><circle r="6" fill="#FFD23F"><animateMotion dur="4s" repeatCount="indefinite" path="M0 56 L50 48 L100 52 L150 32 L200 38 L250 18 L300 26 L350 10 L400 16"/></circle></svg>
+      </article>
+      <article class="bc b5" data-r style="--d:0.40s">
+        <div><h3>Built for the phone</h3><p>One app for iOS and Android. Trade, fund and read, with your thumb.</p></div>
+        <div class="mob"><svg class="ph-ill" viewBox="0 0 120 150" aria-hidden="true"><rect x="22" y="6" width="76" height="138" rx="16" fill="#FFFFFF" stroke="#111426" stroke-width="3"/><rect x="48" y="14" width="24" height="6" rx="3" fill="#111426"/><rect x="34" y="34" width="52" height="8" rx="4" fill="#E7E4DA"/><rect x="34" y="50" width="52" height="8" rx="4" fill="#E7E4DA"><animate attributeName="width" values="12;52;12" dur="3.6s" repeatCount="indefinite"/></rect><rect x="34" y="72" width="52" height="30" rx="8" fill="#FFD23F" stroke="#111426" stroke-width="2.5"/><circle class="tap" cx="60" cy="87" r="6" fill="none" stroke="#111426" stroke-width="2.5"/><circle cx="60" cy="87" r="3" fill="#111426"/></svg><span><b>Flutter</b><br>iOS, Android and web</span></div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- Signature: living encyclopedia -->
+<section class="sig" id="truth">
+  <div class="wrap sig-grid">
+    <div>
+      <div class="eyebrow" data-r>{{i:Brain02Icon:18}} The truth page</div>
+      <h2 class="h2" data-split>Odds in, article out.</h2>
+      <p class="lead" data-r style="--d:.15s">Instead of a community editing a page, the market writes it. An AI reads the live odds, the volume and the resolution rule, then explains what the crowd believes and why.</p>
+      <div class="slider-box" data-r style="--d:.25s">
+        <label for="odds"><span>Move the market</span><output id="oddsOut">62%</output></label>
+        <input type="range" id="odds" min="6" max="94" value="62" aria-label="Probability that SOL flips ETH">
+        <p class="hint">Drag it. The page on the right rewrites itself.</p>
+      </div>
+    </div>
+    <article class="paper-doc" aria-live="polite" data-r="right">
+      <div class="meta"><span class="live">Live</span><span id="docStamp">Updated just now</span></div>
+      <h3>Will SOL flip ETH by Dec 31?</h3>
+      <p class="verdict" id="verdict"></p>
+      <p class="body" id="docBody"></p>
+      <ul id="docEv"></ul>
+    </article>
+  </div>
+</section>
+
+<!-- Fund it: replaces pricing -->
+<section class="fund" id="fund">
+  <div class="wrap">
+    <div class="eyebrow" data-r>{{i:Wallet01Icon:18}} Funding</div>
+    <h2 class="h2" data-split>Fund it your way.</h2>
+    <div class="tabs" data-r role="tablist" aria-label="Funding method">
+      <button class="tab" role="tab" aria-selected="true" aria-controls="p1" id="t1">{{i:FlashIcon:18}}NEAR Intents</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p2" id="t2">{{i:BankIcon:18}}Naira transfer</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p3" id="t3">{{i:Coins01Icon:18}}Solana</button>
+      <button class="tab" role="tab" aria-selected="false" aria-controls="p4" id="t4">{{i:FlashIcon:18}}Stellar Soroban</button>
+    </div>
+    <div class="panel on" id="p1" role="tabpanel" aria-labelledby="t1">
+      <ol class="steps" data-stagger>
+        <li><div>Pick what you hold<span>wNEAR, NEAR, ETH on Ethereum, Base or Arbitrum.</span></div></li>
+        <li><div>Confirm one intent<span>You say what you want. Solvers compete to fill it.</span></div></li>
+        <li><div>Trade<span>SOL or USDC lands in your Callit balance.</span></div></li>
+      </ol>
+      <div class="route" data-r="right">
+        <div class="row"><img src="assets/near.svg" alt=""><div>You pay<b>1.0 wNEAR</b></div></div>
+        <div class="join"></div>
+        <div class="row"><span class="ico-big">{{i:FlashIcon:24}}</span><div>NEAR Intents<b>Solver network</b></div></div>
+        <div class="join"></div>
+        <div class="row"><img src="assets/sol.svg" alt=""><div>You get on Solana<b>1.92 SOL</b></div></div>
+        <p class="note">Quote shown before you confirm. Example figures.</p>
+      </div>
+    </div>
+    <div class="panel" id="p2" role="tabpanel" aria-labelledby="t2" hidden>
+      <ol class="steps" data-stagger>
+        <li><div>Get your account number<span>Callit gives you a virtual naira account.</span></div></li>
+        <li><div>Send a bank transfer<span>From any Nigerian bank app.</span></div></li>
+        <li><div>Balance updates<span>FossaPay confirms the credit, and you can trade.</span></div></li>
+      </ol>
+      <div class="route" data-r="right">
+        <div class="row"><span class="ico-big">{{i:BankIcon:24}}</span><div>Virtual account<b>Naira (NGN)</b></div></div>
+        <div class="join"></div>
+        <div class="row"><img src="assets/usdc.svg" alt=""><div>Your balance<b>Ready to trade</b></div></div>
+        <p class="note">Powered by FossaPay virtual accounts.</p>
+      </div>
+    </div>
+    <div class="panel" id="p3" role="tabpanel" aria-labelledby="t3" hidden>
+      <ol class="steps" data-stagger>
+        <li><div>Copy your deposit address<span>It is a Solana address tied to your Callit account.</span></div></li>
+        <li><div>Send SOL or USDC<span>From any wallet you already use.</span></div></li>
+        <li><div>Trade<span>Markets settle on Solana through Panta.</span></div></li>
+      </ol>
+      <div class="route" data-r="right">
+        <div class="row"><img src="assets/sol.svg" alt=""><div>Send<b>SOL or USDC</b></div></div>
+        <div class="join"></div>
+        <div class="row"><span class="ico-big">{{i:Wallet01Icon:24}}</span><div>Callit balance<b>Ready to trade</b></div></div>
+        <p class="note">Native assets, no bridge.</p>
+      </div>
+    </div>
+    <div class="panel" id="p4" role="tabpanel" aria-labelledby="t4" hidden>
+      <ol class="steps" data-stagger>
+        <li><div>Passkey instant sign-in<span>No seed phrases. Authenticate securely with FaceID or TouchID.</span></div></li>
+        <li><div>$0 gas sponsored trades<span>Soroban fee-bump transactions sponsor all fees for users.</span></div></li>
+        <li><div>Sub-second finality<span>Prediction markets settle transparently on Stellar smart contracts.</span></div></li>
+      </ol>
+      <div class="route" data-r="right">
+        <div class="row"><span class="ico-big">{{i:FingerPrintIcon:24}}</span><div>Passkey Smart Wallet<b>FaceID / TouchID</b></div></div>
+        <div class="join"></div>
+        <div class="row"><span class="ico-big">{{i:FlashIcon:24}}</span><div>Soroban Escrow<b>$0 Gas (Sponsored)</b></div></div>
+        <div class="join"></div>
+        <div class="row"><span class="ico-big">{{i:CheckmarkCircle02Icon:24}}</span><div>Instant Payout<b>Stellar USDC</b></div></div>
+        <p class="note">Live on Stellar Testnet (Buildathon 2026).</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ: calm, one open at a time -->
+<section class="faq" id="faq">
+  <div class="wrap">
+    <h2 class="h2" data-split>Questions, answered.</h2>
+    <div id="faqList" data-stagger>
+      <div class="q" data-open="true"><button aria-expanded="true">What is Callit?{{i:PlusSignIcon:24}}</button><div class="a"><div><p>A mobile prediction market. You can back a claim with money, see what the crowd thinks, and read a short page that explains why. It is built for the NEAR Protocol Hackathon.</p></div></div></div>
+      <div class="q" data-open="false"><button aria-expanded="false">How do I put money in?{{i:PlusSignIcon:24}}</button><div class="a"><div><p>Three ways. Send a naira bank transfer to a virtual account, send SOL or USDC on Solana, or use NEAR Intents to fund from NEAR, Ethereum, Base or Arbitrum in one click.</p></div></div></div>
+      <div class="q" data-open="false"><button aria-expanded="false">What does NEAR Intents do here?{{i:PlusSignIcon:24}}</button><div class="a"><div><p>It removes the bridge. You say what you hold and what you want, and a network of solvers does the swap and credits your Solana balance. Callit asks for a quote first, so you see the amount before you confirm.</p></div></div></div>
+      <div class="q" data-open="false"><button aria-expanded="false">Who writes the truth page?{{i:PlusSignIcon:24}}</button><div class="a"><div><p>An AI model, from the live odds, the volume and the market's resolution rule. It is not a ruling. It is a plain summary of what the crowd believes right now, and it changes when the odds do.</p></div></div></div>
+      <div class="q" data-open="false"><button aria-expanded="false">How does a take become a market?{{i:PlusSignIcon:24}}</button><div class="a"><div><p>You paste a tweet or a headline. A language model turns it into a yes or no question with an end date. If the model is unavailable, a simpler local compiler takes over so you are never stuck.</p></div></div></div>
+      <div class="q" data-open="false"><button aria-expanded="false">Is the code open?{{i:PlusSignIcon:24}}</button><div class="a"><div><p>Yes. The backend and the mobile app are public on GitHub under the MIT license.</p></div></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA: two lines, one button, hero background again -->
+<section class="cta">
+  <div class="wrap">
+    <h2 data-split>Your next take could be a market.</h2>
+    <a class="btn btn-dark" href="/app/">Open the app <span class="ic">{{i:ArrowRight02Icon:18}}</span></a>
+  </div>
+</section>
+</main>
+
+<footer class="ftr">
+  <div class="wrap">
+    <div class="ftr-top">
+      <div>
+        <a class="logo" href="#top"><span class="logo-mark"></span>Callit</a>
+        <p class="tag">Every fact, a market.</p>
+        <div class="soc">
+          <a href="https://github.com/Ealfred1/callit-backend" aria-label="GitHub">{{i:GithubIcon:20}}</a>
+          <a href="https://x.com/NEARProtocol" aria-label="NEAR Protocol on X">{{i:NewTwitterIcon:20}}</a>
+        </div>
+      </div>
+      <div><h4>Product</h4><ul><li><a href="#markets">Markets</a></li><li><a href="#truth">Truth page</a></li><li><a href="#faq">FAQ</a></li></ul></div>
+      <div><h4>Build</h4><ul><li><a href="https://github.com/Ealfred1/callit-backend">Backend</a></li><li><a href="/app/">Web app</a></li></ul></div>
+      <div><h4>Funding</h4><ul><li><a href="#fund">NEAR Intents</a></li><li><a href="#fund">Naira transfer</a></li><li><a href="#fund">Solana</a></li></ul></div>
+      <div><h4>Project</h4><ul><li><a href="https://nearhackathon.com">NEAR Hackathon</a></li><li><a href="https://opensource.org/license/mit">MIT license</a></li></ul></div>
+    </div>
+    <div class="ftr-bot"><span>© 2026 Callit</span><span>Built for the NEAR Protocol Hackathon</span></div>
+    <div class="mega" aria-hidden="true" data-mega>Callit</div>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

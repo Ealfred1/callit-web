@@ -1,0 +1,1 @@
+{"name":"callit-web","private":true,"type":"module","scripts":{"build":"node build.mjs","serve":"node build.mjs && python3 -m http.server 4173 -d dist"},"dependencies":{"@hugeicons/core-free-icons":"^4.4.0"}}

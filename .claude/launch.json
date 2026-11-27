@@ -1,0 +1,1 @@
+{"version":"0.0.1","configurations":[{"name":"callit-web","runtimeExecutable":"python3","runtimeArgs":["-m","http.server","4173","-d","dist"],"port":4173}]}
