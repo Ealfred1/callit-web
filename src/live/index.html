@@ -73,6 +73,12 @@
   .foot { font-size: 13px; color: var(--muted); text-align: center; margin-top: 24px; line-height: 1.6; }
   .foot a { color: var(--paper); }
   .hide { display: none !important; }
+  .resolved { border-color: var(--yellow); }
+  .resolved h2 { font-family: var(--serif); font-weight: 400; font-size: 34px; line-height: 1.1; margin: 0 0 8px; }
+  .resolved p { margin: 0 0 6px; color: var(--muted); font-size: 14px; word-break: break-all; }
+  .resolved a { color: var(--yellow); }
+  body.screen .resolved h2 { font-size: 64px; }
+  body.screen .resolved p { font-size: 18px; }
 
   /* projector mode: /live?screen=1 */
   body.screen .wrap { width: min(1500px, calc(100% - 80px)); padding-top: 40px; }
@@ -100,6 +106,7 @@
   <div class="screen-grid">
     <div>
       <h1 id="qBig">Will Callit win 1st place at the Stellar Buildathon showcase?</h1>
+      <div class="card resolved hide" id="resBig"></div>
       <div class="card">
         <div class="odds"><div><div class="label">Yes</div><div class="big y" id="yesBig">50%</div></div><div style="text-align:right"><div class="label">No</div><div class="big n" id="noBig">50%</div></div></div>
         <div class="bar"><i id="barBig"></i></div>
@@ -117,6 +124,7 @@
   <div class="phone-only">
     <h1 id="q">Will Callit win 1st place at the Stellar Buildathon showcase?</h1>
     <p class="sub">Every bet is a real transaction on Stellar testnet. Callit creates your wallet and pays every fee.</p>
+    <div class="card resolved hide" id="res"></div>
 
     <div class="card">
       <div class="odds"><div><div class="label">Yes</div><div class="big y" id="yes">50%</div></div><div style="text-align:right"><div class="label">No</div><div class="big n" id="no">50%</div></div></div>
@@ -127,8 +135,11 @@
     <div class="card" id="joinCard">
       <div class="label" style="margin-bottom:10px">Pick a name for the big screen</div>
       <input type="text" id="nick" maxlength="20" placeholder="Your name" autocomplete="nickname">
+      <button class="btn hide" id="pkBtn">Create a passkey wallet</button>
       <button class="btn" id="joinBtn">Get my testnet wallet</button>
       <div class="status" id="joinStatus">Takes about 10 seconds. You get 10 demo USDC.</div>
+      <div class="status hide" id="pkNote">A passkey wallet is a smart contract only your Face ID, fingerprint or device PIN can spend from. No seed phrase.
+        <a href="#" id="pkLogin">I already have one</a></div>
     </div>
 
     <div class="card hide" id="playCard">
@@ -139,6 +150,7 @@
       <div class="amounts" id="amounts"><button data-a="1">1</button><button data-a="2" class="on">2</button><button data-a="5">5</button></div>
       <div class="sides"><button class="side yes" id="betYes">Yes</button><button class="side no" id="betNo">No</button></div>
       <div class="status" id="betStatus"></div>
+      <button class="btn hide" id="claimBtn" style="margin-top:12px">Claim my winnings</button>
       <button class="btn ghost" id="topup" style="margin-top:12px">Add 10 demo USDC</button>
     </div>
 
@@ -158,11 +170,14 @@
   const $ = (id) => document.getElementById(id);
   const store = { get(k) { try { return localStorage.getItem(k); } catch { return null; } }, set(k, v) { try { localStorage.setItem(k, v); } catch {} } };
   let token = store.get('callit.arena.token');
+  let passkeyId = store.get('callit.arena.passkey');
   let amount = 2, busy = false;
   $('contractLink').href = 'https://stellar.expert/explorer/testnet/contract/' + CONTRACT;
 
+  const marketParam = new URLSearchParams(location.search).get('market');
   async function api(path, opts) {
-    const res = await fetch(API + path, Object.assign({ headers: { 'Content-Type': 'application/json' } }, opts));
+    const url = API + path + (marketParam ? (path.includes('?') ? '&' : '?') + 'market=' + encodeURIComponent(marketParam) : '');
+    const res = await fetch(url, Object.assign({ headers: { 'Content-Type': 'application/json' } }, opts));
     const body = await res.json().catch(() => ({}));
     if (!res.ok) throw new Error((body.error && body.error.message) || ('Request failed (' + res.status + ')'));
     return body.data;
@@ -187,15 +202,105 @@
       $('players').textContent = s.players; $('playersBig').textContent = s.players;
       $('bets').textContent = s.bets; $('betsBig').textContent = s.bets;
       if (s.question) { $('q').textContent = s.question; $('qBig').textContent = s.question; }
+      paintResolution(s);
       const key = JSON.stringify(s.recent.map((b) => b.txUrl));
       if (key !== lastFeedKey) { paintFeed($('feed'), s.recent.slice(0, 6)); paintFeed($('feedBig'), s.recent.slice(0, 8)); lastFeedKey = key; }
     } catch (e) { /* keep the last good view */ }
   }
 
+  let resolvedSeen = false;
+  function paintResolution(s) {
+    const resolved = s.status === 'resolved';
+    for (const id of ['res', 'resBig']) $(id).classList.toggle('hide', !resolved);
+    for (const id of ['amounts', 'betYes', 'betNo']) { const el = $(id); if (el) (id === 'amounts' ? el : el.parentElement).classList.toggle('hide', resolved); }
+    if (!resolved) return;
+    const r = s.resolution || {};
+    const html = `<h2>${s.winningYes ? 'Yes' : 'No'} won.</h2>`
+      + `<p>Resolved on chain with the SHA-256 of the evidence report.</p>`
+      + (r.digest ? `<p>Digest ${esc(r.digest)}</p>` : '')
+      + `<p>${r.evidenceUrl ? `<a href="${r.evidenceUrl}" target="_blank" rel="noopener">Read the evidence</a>` : ''}${r.txUrl ? ` · <a href="${r.txUrl}" target="_blank" rel="noopener">Resolution transaction</a>` : ''}</p>`;
+    $('res').innerHTML = html; $('resBig').innerHTML = html;
+    if (!resolvedSeen && token && !screen) { resolvedSeen = true; checkClaim(); }
+  }
+  async function checkClaim() {
+    try {
+      const d = await api('/me?token=' + encodeURIComponent(token));
+      $('claimBtn').classList.toggle('hide', !d.claimable);
+      if (d.position && d.position.claimed) $('betStatus').textContent = 'You already claimed your winnings.';
+      else if (!d.claimable) $('betStatus').textContent = 'No winning position to claim this time.';
+    } catch (e) {}
+  }
+
+  // ---- Passkey smart wallets (WebAuthn P-256 -> Soroban smart account) ----
+  const pkSupported = !!(window.PublicKeyCredential && navigator.credentials && window.isSecureContext);
+  const b64u = (buf) => btoa(String.fromCharCode(...new Uint8Array(buf))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+  const unb64u = (s) => Uint8Array.from(atob(s.replace(/-/g, '+').replace(/_/g, '/') + '==='.slice((s.length + 3) % 4)), (c) => c.charCodeAt(0));
+  if (pkSupported && !screen) {
+    $('pkBtn').classList.remove('hide'); $('pkNote').classList.remove('hide');
+    $('joinBtn').classList.add('ghost'); $('joinBtn').textContent = 'Quick wallet without a passkey';
+  }
+  function savePasskey(id) { passkeyId = id; store.set('callit.arena.passkey', id); }
+
+  async function passkeySign(action, extra) {
+    const prep = await api('/passkey/prepare', { method: 'POST', body: JSON.stringify(Object.assign({ token, action }, extra)) });
+    const cred = await navigator.credentials.get({ publicKey: {
+      challenge: unb64u(prep.challenge), rpId: location.hostname, userVerification: 'preferred', timeout: 60000,
+      allowCredentials: passkeyId ? [{ type: 'public-key', id: unb64u(passkeyId) }] : [],
+    } });
+    if (!cred) throw new Error('Passkey was cancelled');
+    const r = cred.response;
+    return api('/passkey/submit', { method: 'POST', body: JSON.stringify({
+      token, id: prep.id, authenticatorData: b64u(r.authenticatorData), clientDataJSON: b64u(r.clientDataJSON), signature: b64u(r.signature),
+    }) });
+  }
+
+  $('pkBtn').addEventListener('click', async () => {
+    if (busy) return; busy = true;
+    const btn = $('pkBtn');
+    btn.disabled = true; btn.innerHTML = '<span class="spin"></span>Waiting for your passkey';
+    try {
+      const nick = $('nick').value.trim() || 'Callit player';
+      const cred = await navigator.credentials.create({ publicKey: {
+        challenge: crypto.getRandomValues(new Uint8Array(32)),
+        rp: { name: 'Callit', id: location.hostname },
+        user: { id: crypto.getRandomValues(new Uint8Array(16)), name: nick, displayName: nick },
+        pubKeyCredParams: [{ type: 'public-key', alg: -7 }],
+        authenticatorSelection: { residentKey: 'preferred', userVerification: 'preferred' },
+        timeout: 60000,
+      } });
+      if (!cred) throw new Error('Passkey was cancelled');
+      const spki = cred.response.getPublicKey && cred.response.getPublicKey();
+      if (!spki) throw new Error('This browser does not share the passkey key. Try Chrome or Safari.');
+      btn.innerHTML = '<span class="spin"></span>Deploying your smart wallet';
+      $('joinStatus').textContent = 'Deploying a Soroban smart account for your passkey and sending 10 demo USDC…';
+      const d = await api('/passkey/register', { method: 'POST', body: JSON.stringify({ credentialId: b64u(cred.rawId), publicKey: b64u(spki), nickname: $('nick').value }) });
+      token = d.token; store.set('callit.arena.token', token); savePasskey(b64u(cred.rawId));
+      showPlay(d.address, d.usdc);
+      $('betStatus').innerHTML = `Passkey wallet ready. ${d.deployTxUrl ? `<a href="${d.deployTxUrl}" target="_blank" rel="noopener">Contract deployed</a> · ` : ''}<a href="${d.fundingTxUrl}" target="_blank" rel="noopener">Funded</a>`;
+    } catch (e) {
+      $('joinStatus').textContent = e.name === 'NotAllowedError' ? 'Passkey was cancelled.' : e.message;
+      btn.disabled = false; btn.textContent = 'Create a passkey wallet';
+    }
+    busy = false;
+  });
+
+  $('pkLogin').addEventListener('click', async (ev) => {
+    ev.preventDefault();
+    if (busy) return; busy = true;
+    try {
+      const cred = await navigator.credentials.get({ publicKey: { challenge: crypto.getRandomValues(new Uint8Array(32)), rpId: location.hostname, userVerification: 'preferred' } });
+      const d = await api('/passkey/login', { method: 'POST', body: JSON.stringify({ credentialId: b64u(cred.rawId) }) });
+      token = d.token; store.set('callit.arena.token', token); savePasskey(b64u(cred.rawId));
+      const me = await api('/me?token=' + encodeURIComponent(token));
+      showPlay(me.address, me.usdc);
+    } catch (e) { $('joinStatus').textContent = e.name === 'NotAllowedError' ? 'Passkey was cancelled.' : e.message; }
+    busy = false;
+  });
+
   function showPlay(addr, bal) {
     $('joinCard').classList.add('hide');
     $('playCard').classList.remove('hide');
-    $('acct').href = 'https://stellar.expert/explorer/testnet/account/' + addr;
+    $('acct').href = 'https://stellar.expert/explorer/testnet/' + (addr[0] === 'C' ? 'contract/' : 'account/') + addr;
     $('acct').textContent = addr.slice(0, 4) + '…' + addr.slice(-4);
     if (bal != null) $('bal').textContent = Number(bal).toFixed(2);
   }
@@ -229,15 +334,29 @@
     yes.disabled = no.disabled = true;
     $('betStatus').innerHTML = '<span class="spin" style="display:inline-block;vertical-align:-3px;margin-right:8px"></span>Signing and sending your bet…';
     try {
-      const d = await api('/bet', { method: 'POST', body: JSON.stringify({ token, side, amount }) });
+      const d = passkeyId
+        ? await passkeySign('bet', { side, amount })
+        : await api('/bet', { method: 'POST', body: JSON.stringify({ token, side, amount }) });
       $('bal').textContent = Number(d.usdc).toFixed(2);
       $('betStatus').innerHTML = `${side === 'yes' ? 'Yes' : 'No'} ${amount} USDC is on chain. <a href="${d.txUrl}" target="_blank" rel="noopener">View transaction</a>`;
       refresh();
-    } catch (e) { $('betStatus').textContent = e.message; }
+    } catch (e) { $('betStatus').textContent = e.name === 'NotAllowedError' ? 'Passkey was cancelled.' : e.message; }
     yes.disabled = no.disabled = false; busy = false;
   }
   $('betYes').addEventListener('click', () => bet('yes'));
   $('betNo').addEventListener('click', () => bet('no'));
+
+  $('claimBtn').addEventListener('click', async () => {
+    if (busy || !token) return; busy = true;
+    const b = $('claimBtn'); b.disabled = true; b.innerHTML = '<span class="spin"></span>Claiming from the contract';
+    try {
+      const d = passkeyId ? await passkeySign('claim', {}) : await api('/claim', { method: 'POST', body: JSON.stringify({ token }) });
+      $('bal').textContent = Number(d.usdc).toFixed(2);
+      $('betStatus').innerHTML = `You received ${Number(d.payout).toFixed(2)} USDC. <a href="${d.txUrl}" target="_blank" rel="noopener">View transaction</a>`;
+      b.classList.add('hide');
+    } catch (e) { $('betStatus').textContent = e.message; b.disabled = false; b.textContent = 'Claim my winnings'; }
+    busy = false;
+  });
 
   $('topup').addEventListener('click', async () => {
     if (busy || !token) return; busy = true;
