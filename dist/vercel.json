@@ -2,7 +2,7 @@
   "rewrites": [
     {
       "source": "/v1/:path*",
-      "destination": "https://noticed-matching-costumes-must.trycloudflare.com/v1/:path*"
+      "destination": "https://api.callit.my/v1/:path*"
     },
     {
       "source": "/:id([1-9A-HJ-NP-Za-km-z]+)",
