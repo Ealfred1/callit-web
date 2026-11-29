@@ -31,5 +31,5 @@ fs.mkdirSync('dist/live', { recursive: true });
 fs.copyFileSync('src/live/index.html', 'dist/live/index.html');
 // bring in the Flutter web app (served at /app/) and the vercel config
 if (fs.existsSync('../callitApp/build/web')) fs.cpSync('../callitApp/build/web', 'dist/app', { recursive: true });
-fs.copyFileSync('vercel.json', 'dist/vercel.json');
+{ const vc = JSON.parse(fs.readFileSync('vercel.json', 'utf8')); delete vc.buildCommand; delete vc.outputDirectory; fs.writeFileSync('dist/vercel.json', JSON.stringify(vc, null, 2)); } // dist is deployed prebuilt
 console.log('built', (html.length / 1024).toFixed(1) + 'kB html');
