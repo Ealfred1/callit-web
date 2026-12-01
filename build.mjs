@@ -29,6 +29,9 @@ fs.writeFileSync('dist/app.js', js);
 fs.copyFileSync('src/styles.css', 'dist/styles.css');
 fs.mkdirSync('dist/live', { recursive: true });
 fs.copyFileSync('src/live/index.html', 'dist/live/index.html');
+fs.cpSync('src/pitch/img', 'dist/pitch-img', { recursive: true });
+fs.writeFileSync('dist/pitch.html', fs.readFileSync('src/pitch/index.html', 'utf8').replaceAll('img/', 'pitch-img/'));
+for (const f of ['callit-pitch.pdf', 'callit-stellar-film.mp4']) if (fs.existsSync('src/media/' + f)) fs.copyFileSync('src/media/' + f, 'dist/' + f);
 // bring in the Flutter web app (served at /app/) and the vercel config
 if (fs.existsSync('../callitApp/build/web')) fs.cpSync('../callitApp/build/web', 'dist/app', { recursive: true });
 { const vc = JSON.parse(fs.readFileSync('vercel.json', 'utf8')); delete vc.buildCommand; delete vc.outputDirectory; fs.writeFileSync('dist/vercel.json', JSON.stringify(vc, null, 2)); } // dist is deployed prebuilt

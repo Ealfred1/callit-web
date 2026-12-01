@@ -1,0 +1,212 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Callit pitch deck</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Onest:wght@400;500;600&display=swap">
+<style>
+:root {
+  --ink: #111426;
+  --ink2: #1B1F38;
+  --line: #2C304D;
+  --muted: #A9ADC2;
+  --paper: #FBF8F1;
+  --body: #4A4D63;
+  --hair: #E3DDCF;
+  --yellow: #FFD23F;
+  --teal: #14A89C;
+  --tealdark: #0B7F76;
+}
+body { font-family: 'Onest', Arial, sans-serif; }
+section { padding: 128px; box-sizing: border-box; display: flex; flex-direction: column; }
+section.dark { background: var(--ink); color: var(--paper); }
+section.light { background: var(--paper); color: var(--ink); }
+section.accent { background: var(--yellow); color: var(--ink); }
+
+.kicker { font-size: 28px; font-weight: 500; color: var(--tealdark); margin: 0 0 28px; }
+section.dark .kicker { color: var(--yellow); }
+section.accent .kicker { color: var(--ink); }
+
+h1, h2 { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; margin: 0; }
+h1 { font-size: 150px; line-height: 0.96; }
+h2 { font-size: 92px; line-height: 1.02; }
+h3 { font-family: 'Onest', Arial, sans-serif; font-size: 34px; font-weight: 500; margin: 0 0 14px; line-height: 1.2; }
+p { font-size: 30px; line-height: 1.45; margin: 0; }
+.lead { font-size: 36px; line-height: 1.4; color: var(--body); max-width: 1180px; margin-top: 36px; }
+section.dark .lead { color: var(--muted); }
+.serif-i { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; }
+.acc { font-family: 'Instrument Serif', Georgia, serif; font-style: italic; color: var(--tealdark); }
+section.dark .acc { color: var(--teal); }
+
+/* hairline-divided columns, no boxes */
+.cols { display: flex; gap: 64px; margin-top: auto; }
+.col { flex: 1; border-top: 1px solid var(--hair); padding-top: 36px; }
+section.dark .col { border-top-color: var(--line); }
+.col p { color: var(--body); font-size: 27px; }
+section.dark .col p { color: var(--muted); }
+.col .num { font-family: 'Instrument Serif', Georgia, serif; font-size: 72px; line-height: 1; color: var(--tealdark); margin-bottom: 20px; }
+section.dark .col .num { color: var(--yellow); }
+
+/* text left, product shot right */
+.split { display: flex; gap: 96px; flex: 1; align-items: center; }
+.split .text { flex: 1; display: flex; flex-direction: column; }
+.shot-phone { width: 342px; height: 740px; object-fit: contain; border-radius: 44px; border: 1px solid var(--line); flex: none; }
+.shot-wide { width: 1664px; height: 560px; object-fit: cover; object-position: center top; border-radius: 24px; border: 1px solid rgba(17,20,38,.16); margin-top: auto; }
+.shot-half { width: 860px; height: 538px; object-fit: cover; border-radius: 24px; border: 1px solid var(--hair); flex: none; }
+
+.steps { display: flex; flex-direction: column; gap: 28px; margin-top: 56px; }
+.step { display: flex; gap: 28px; align-items: baseline; border-top: 1px solid var(--line); padding-top: 22px; }
+.step .n { font-family: 'Instrument Serif', Georgia, serif; font-size: 52px; line-height: 1; color: var(--yellow); width: 44px; flex: none; }
+.step p { font-size: 29px; color: var(--paper); }
+.step .sub { color: var(--muted); }
+section.light .step { border-top-color: var(--hair); }
+section.light .step .n { color: var(--tealdark); }
+section.light .step p { color: var(--ink); }
+section.light .step .sub { color: var(--body); }
+
+.foot { position: absolute; left: 128px; bottom: 64px; width: 1664px; font-size: 24px; color: var(--muted); }
+section.light .foot { color: #6B6E82; }
+
+.logo { display: flex; align-items: center; gap: 20px; }
+.logo p { font-family: 'Instrument Serif', Georgia, serif; font-size: 56px; }
+
+table { font-size: 28px; color: var(--ink); width: 100%; margin-top: 48px; } th { text-align: left; }
+.tablewrap { margin-top: auto; }
+.url { font-family: 'Instrument Serif', Georgia, serif; font-size: 64px; line-height: 1; margin-top: auto; }
+
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: translateY(0); } }
+.r { animation: rise 600ms cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--i, 0) * 110ms); }
+
+html,body{margin:0;background:#0B0D1A}
+.deck{display:flex;flex-direction:column;align-items:center;gap:24px;padding:24px 0}
+.frame{width:min(100vw - 32px, 1280px);aspect-ratio:16/9;position:relative;overflow:hidden;border-radius:12px}
+.frame>section{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.r{animation:none}
+@media print{@page{size:1920px 1080px;margin:0} html,body{background:none} .deck{display:block;padding:0} .frame{width:1920px;height:1080px;border-radius:0;page-break-after:always;break-after:page} .frame>section{transform:none!important}}
+</style></head><body><div class="deck">
+<div class="frame"><section id="cover" class="dark" data-transition="fade">
+<div class="split">
+<div class="text">
+<div class="logo r" style="--i:0">
+<svg aria-label="Callit logo" width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="#FFD23F" stroke-width="7"/><path d="M32 4 A28 28 0 0 1 60 32" fill="none" stroke="#14A89C" stroke-width="7"/><circle cx="32" cy="32" r="10" fill="#FBF8F1"/></svg>
+<p>Callit</p>
+</div>
+<h1 class="r" style="--i:1; margin-top:120px">Back what you believe.</h1>
+<p class="lead r" style="--i:2">A prediction market on Stellar. Passkey wallets, no fees for players, and results anyone can check on chain.</p>
+</div>
+<img class="shot-phone r" style="--i:3" src="pitch-img/p-join.jpg" alt="The Callit live arena on a phone, ready to create a passkey wallet">
+</div>
+<p class="foot">Stellar Buildathon 2026 · Lagos · callit.my</p>
+
+</section>
+</div><div class="frame"><section id="problem" class="light">
+<p class="kicker r" style="--i:0">The problem</p>
+<h2 class="r" style="--i:1">Everyone has a <span class="acc">call.</span><br>Crypto markets lose them at step one.</h2>
+<div class="cols">
+<div class="col r" style="--i:2"><h3>Seed phrases</h3><p>Install a wallet, write down 24 words, buy gas. Most first-time users stop here.</p></div>
+<div class="col r" style="--i:3"><h3>Fees bigger than the bet</h3><p>A ₦500 call should not cost more in network fees than it can win.</p></div>
+<div class="col r" style="--i:4"><h3>Who decided?</h3><p>When a market settles, players have to trust whoever pressed the button.</p></div>
+</div>
+
+</section>
+</div><div class="frame"><section id="answer" class="dark">
+<p class="kicker r" style="--i:0">What runs on Stellar today</p>
+<h2 class="r" style="--i:1">Three fixes, each one<br>a Stellar <span class="acc">primitive.</span></h2>
+<div class="cols">
+<div class="col r" style="--i:2"><p class="num">01</p><h3>Passkey wallets</h3><p>Face ID or a fingerprint creates a Soroban smart account. No seed phrase, no app.</p></div>
+<div class="col r" style="--i:3"><p class="num">02</p><h3>No fees for players</h3><p>Callit’s sponsor pays every transaction. Players never hold XLM.</p></div>
+<div class="col r" style="--i:4"><p class="num">03</p><h3>Results you can check</h3><p>The SHA-256 of the evidence report is stored on chain. Anyone can re-hash it.</p></div>
+</div>
+
+</section>
+</div><div class="frame"><section id="passkey" class="dark">
+<div class="split">
+<div class="text">
+<p class="kicker r" style="--i:0">Passkey smart wallets</p>
+<h2 class="r" style="--i:1">Your fingerprint signs.<br>The contract <span class="acc">checks.</span></h2>
+<div class="steps">
+<div class="step r" style="--i:2"><p class="n">1</p><p>Tap “Create a passkey wallet”. <span class="sub">The phone makes a P-256 passkey.</span></p></div>
+<div class="step r" style="--i:3"><p class="n">2</p><p>Callit deploys a smart account for that key. <span class="sub">Funded with 10 demo USDC.</span></p></div>
+<div class="step r" style="--i:4"><p class="n">3</p><p>Each bet asks for Face ID. <span class="sub">It signs the exact Soroban request.</span></p></div>
+<div class="step r" style="--i:5"><p class="n">4</p><p>The contract verifies it on chain. <span class="sub">Callit never holds a key that can spend.</span></p></div>
+</div>
+</div>
+<img class="shot-phone r" style="--i:3" src="pitch-img/p-ready.jpg" alt="A passkey wallet holding 10 demo USDC, ready to back Yes or No">
+</div>
+
+</section>
+</div><div class="frame"><section id="demo" class="accent">
+<p class="kicker r" style="--i:0">The live demo</p>
+<h2 class="r" style="--i:1">The room bets. The odds move on stage.</h2>
+<img class="shot-wide r" style="--i:2" src="pitch-img/m-three.jpg" alt="The projector view: live odds of 75% Yes, 4 USDC pooled, three bets and a QR code to join">
+
+</section>
+</div><div class="frame"><section id="truth" class="light">
+<div class="split">
+<div class="text">
+<p class="kicker r" style="--i:0">Results you can check</p>
+<h2 class="r" style="--i:1; font-size:84px">Don’t trust who settled it. Check the <span class="acc">hash.</span></h2>
+<div class="steps">
+<div class="step r" style="--i:2"><p class="n">1</p><p>An evidence report. <span class="sub">Outcome, sources, the pool at close.</span></p></div>
+<div class="step r" style="--i:3"><p class="n">2</p><p>Its SHA-256 goes on chain. <span class="sub">Read it with get_truth_proof.</span></p></div>
+<div class="step r" style="--i:4"><p class="n">3</p><p>Anyone re-hashes and compares. <span class="sub">Winners claim from the contract.</span></p></div>
+</div>
+</div>
+<img class="shot-half r" style="--i:3" src="pitch-img/m-resolved.jpg" alt="The projector after resolution: Yes won, with the evidence digest and links to the evidence and the resolution transaction">
+</div>
+
+</section>
+</div><div class="frame"><section id="proof" class="dark">
+<p class="kicker r" style="--i:0">Built and live on testnet</p>
+<h2 class="r" style="--i:1">Every claim has a transaction.</h2>
+<div class="tablewrap r" style="--i:2">
+<table style="color:#FBF8F1; font-size:28px">
+<tr><th style="width:34%">Piece</th><th style="width:66%">Where it is</th></tr>
+<tr><td>Market contract</td><td>CAQG6UE4…VXPLR · 17 tests</td></tr>
+<tr><td>Passkey smart account</td><td>passkey_account wasm e6f51b9e… · 6 tests</td></tr>
+<tr><td>Passkey-signed bet</td><td>tx 12fe4fcd… on Stellar Expert</td></tr>
+<tr><td>Resolve and claim</td><td>tx c5621155… and 569566dd…, digest verified</td></tr>
+<tr><td>Live arena and projector</td><td>callit.my/live · callit.my/live?screen=1</td></tr>
+<tr><td>Mobile app (iOS, Android, web)</td><td>“Live on Stellar” screen · callit.my/app</td></tr>
+</table>
+</div>
+
+</section>
+</div><div class="frame"><section id="africa" class="light">
+<p class="kicker r" style="--i:0">Built for Nigeria and Ghana</p>
+<h2 class="r" style="--i:1">Fund in naira. Play on a <span class="acc">phone.</span></h2>
+<div class="cols">
+<div class="col r" style="--i:2"><h3>Naira in</h3><p>Bank transfer to a virtual account through FossaPay, already working in the Callit app.</p></div>
+<div class="col r" style="--i:3"><h3>Any take becomes a market</h3><p>Paste a headline or a tweet and the AI compiler turns it into a yes-or-no market with resolution rules.</p></div>
+<div class="col r" style="--i:4"><h3>Phone first</h3><p>One Flutter app for iOS, Android and the web. Communities run their own markets.</p></div>
+</div>
+
+</section>
+</div><div class="frame"><section id="roadmap" class="dark">
+<p class="kicker r" style="--i:0">What’s next</p>
+<h2 class="r" style="--i:1">From a testnet arena<br>to mainnet <span class="acc">markets.</span></h2>
+<div class="cols">
+<div class="col r" style="--i:2"><p class="num">Q1</p><h3>Mainnet</h3><p>Contract audit, real USDC on Stellar, passkey wallets as the default.</p></div>
+<div class="col r" style="--i:3"><p class="num">Q2</p><h3>Naira to USDC</h3><p>Naira deposits settle straight into Stellar USDC through an anchor.</p></div>
+<div class="col r" style="--i:4"><p class="num">Q3</p><h3>Several resolvers</h3><p>Independent resolvers sign each evidence digest before it lands on chain.</p></div>
+</div>
+
+</section>
+</div><div class="frame"><section id="close" class="dark">
+<div class="split">
+<div class="text">
+<div class="logo r" style="--i:0">
+<svg aria-label="Callit logo" width="64" height="64" viewBox="0 0 64 64"><circle cx="32" cy="32" r="28" fill="none" stroke="#FFD23F" stroke-width="7"/><path d="M32 4 A28 28 0 0 1 60 32" fill="none" stroke="#14A89C" stroke-width="7"/><circle cx="32" cy="32" r="10" fill="#FBF8F1"/></svg>
+<p>Callit</p>
+</div>
+<h1 class="r" style="--i:1; margin-top:120px">Where Africa <span class="acc">calls it.</span></h1>
+<p class="lead r" style="--i:2">Play now at callit.my/live. Everything is open source on GitHub under Ealfred1 and shipporlabs.</p>
+</div>
+<img class="shot-phone r" style="--i:3" src="pitch-img/p-claimed.jpg" alt="A winner’s phone after claiming: Yes won, and 2.61 USDC received from the contract">
+</div>
+<p class="foot">Eric Alfred and Gideon · callit.my</p>
+
+</section>
+</div>
+</div>
+<script>
+function fit(){document.querySelectorAll('.frame').forEach(f=>{const s=f.querySelector('section');s.style.transform='scale('+(f.clientWidth/1920)+')'})}
+addEventListener('resize',fit);fit();
+</script></body></html>
